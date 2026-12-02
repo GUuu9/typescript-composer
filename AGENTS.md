@@ -1,4 +1,4 @@
-<!-- version: v0.0.0 -->
+<!-- version: v0.1.0 -->
 # TypeScript Composer 작업 지침
 
 현재 생성 범위: Compose는 표준 구성과 필수 연결만 생성합니다. 추가 통신·Service 선택과 자동 추가는 제공하지 않습니다. 기능은 필요한 파일을 복사하고 패키지·환경·DI를 수동 연결합니다. feature add는 구현 대상에서 제외합니다. 기준은 docs/contracts/manual-features-contract.md와 components/03-features/README.md를 따릅니다.
@@ -58,7 +58,7 @@ None과 통신 동시 명시는 거부합니다. 필수 통신은 제거하지 �
 | backend/repository/<feature> | 데이터 조회·저장 의미. *.repository.ts |
 | backend/utils·config | *.util.ts·*.config.ts·공개 .json |
 | frontend/core/di | di.ts·diProvider.tsx·수명·observable |
-| frontend/scenes/<feature> | *.page.tsx·*.page.css·*.viewmodel.ts·*.model.ts·Phaser *.scene.ts |
+| frontend/scenes/<feature> | *.page.tsx·*.page.css·*.viewmodel.ts·별도 *.state.ts·*.model.ts·Phaser *.scene.ts |
 | frontend/services/<feature> | 기능 처리·payload 검증. *.service.ts·*.model.ts |
 | frontend/apis | 공통 api.ts·추가 *.api.ts·타입 선언 *.d.ts |
 | frontend/components/<name> | 재사용 UI. *.component.tsx·*.component.css |
@@ -81,6 +81,8 @@ backend는 통신 → Bridge → Usecase → 필요한 Service/Repository입니�
 기능 Service는 class·생성자 주입을 기본으로, 순수 계산은 util 명명 함수로 작성합니다. util은 입력을 변이하지 않고 static class로 감싸지 않습니다. 재사용 구성품은 create<Feature>Service(deps)를 Service 파일에 함께 제공하고 복잡한 생성만 create<Feature>.ts로 분리합니다. 앱 전용 객체는 di에서 직접 생성할 수 있습니다.
 
 의미가 필요한 위치에서만 오류를 변환하고 cause를 보존합니다. 공개 Bridge는 내부 경로·스택·비밀값을 숨기고 공개 오류로 변환합니다. 실패를 성공으로 바꾸지 않습니다. 타입 공유와 별도로 실행 시점 외부 입력·payload를 검증합니다.
+
+기능 문서는 [프런트엔드 구조](components/01-base/frontend/files/docs/frontend.md)·[React·Phaser 구조](components/01-base/phaser/files/docs/phaser.md)와 [백엔드 구조](components/00-common/backend/files/docs/backend.md)를 기준으로 실제 파일·식별자·역할·호출자를 각각 기록합니다. 별도 State 파일은 화면 폴더에 `*.state.ts`로 작성합니다. 예를 들어 `frontend/scenes/deviceStatus/deviceStatus.state.ts`를 사용합니다. 프런트엔드 State는 선택 탭·로딩·오류·수신값 등으로, 선언 파일이 ViewModel이나 UI와 같아도 별도 항목으로 다룹니다. 적용하지 않는 계층은 이유를 기록하고 HTTP·IPC의 호출 양쪽과 공유 계약·검증 위치를 대조합니다.
 
 ## 수명과 통신 제어
 
@@ -160,3 +162,11 @@ UDP·MQTT·Socket.IO의 송수신·인증·공유 HTTP·중단·검증 문서 �
 추가 기능의 객체는 createDi 내부에서 지역 변수로 생성하고 필요한 Usecase·Service·Bridge 생성자에 직접 주입합니다. 수명이 필요한 객체만 같은 수명 관리자에 등록합니다. 추가 기능 때문에 di.instances를 확장하거나 업무 객체에 DI 전체를 전달하지 않습니다. 기존 필수 HTTP·IPC·window·Api의 내부 연결은 유지합니다.
 
 생성 후 직접 수정하지 않는 관리 스크립트는 실제 파일 상단에 주석으로 수정 금지 범위와 정상 변경 방법을 표시합니다. 사용자 DI·업무 코드에는 수정 금지 표시를 붙이지 않습니다. JSON·lock 등 주석을 지원하지 않는 형식에는 주석이나 임의 경고 필드를 넣지 않고 관리 파일 안내 문서에서 설명합니다.
+
+## 화면 State 기준
+
+State는 선택 탭·로딩·오류·수신값 등 현재 화면 표시값이고, ViewModel은 State 갱신·중복 요청·취소를 조정하며, Model은 기능 데이터의 구조와 의미를 표현합니다. State는 별도 호출 계층이 아닙니다. 필요하면 화면 폴더의 `*.state.ts`에 타입·초기값 생성 함수를 정의하고 별도 파일·빈 클래스를 강제하지 않습니다.
+
+현재 상태는 화면의 ViewModel 또는 React 중 명확한 소유자 한 곳에서 관리합니다. 변경 가능한 모듈 전역 상태나 React·ViewModel 간 중복 복사본을 기본으로 만들지 않습니다. ViewModel 필드 변경이 React에 전달되는 실제 갱신·구독 방식과 해제 위치를 기록하고 취소·화면 해제·이전 요청의 늦은 결과 반영을 막습니다.
+
+Phaser에서는 React UI State와 Scene 게임 상태의 소유자를 구분하고 필요한 값만 명시적으로 전달합니다. 같은 값을 양쪽에서 독립적으로 갱신하지 않습니다. 기능 문서에는 State의 파일·식별자·초기값·소유자·갱신 계기·표시 위치를 별도 항목으로 기록합니다.

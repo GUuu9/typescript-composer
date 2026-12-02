@@ -49,3 +49,5 @@ HTTP 선택 앱의 실제 시간 제한 검사는 `npm run test:slow`로 별도 
 <!-- 기능 추가 시 .composer/state.json·진단·lock·산출물을 임의 편집하지 않습니다. 사용자 DI·업무 소스는 직접 수정합니다. -->
 
 직접 수정하지 않는 관리 기록과 수정 가능한 파일의 구분은 [관리 파일 안내](docs/managedFiles.md)를 따릅니다.
+
+파일별 책임과 기능 연결 흐름은 [백엔드 구조](docs/backend.md)에서 확인합니다.

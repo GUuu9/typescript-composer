@@ -19,3 +19,19 @@ Phaser 4.2.1의 배포 타입 선언에는 TypeScript 7에서 오류가 발생�
 실제 화면 검증은 별도 터미널에서 dev를 실행해 다음을 확인합니다: 빈 canvas 표시와 창 크기 변경 → Scene 수정 후 canvas 하나만 유지 → Service 초기화 실패 시 게임 미시작 → Electron에서는 성공 빌드 후 재시작과 빌드 실패 시 기존 창 유지 → Ctrl+C·창 닫기 후 종료. 에이전트의 타입·빌드 검사만으로 화면 실행 성공을 기록하지 않습니다.
 
 정확한 사용자 검증 경로·명령·기대 결과는 docs/validation/phaserValidation.md를 따릅니다.
+
+## React·Phaser 화면 요소와 파일 명명
+
+기능 폴더·파일 기본명·함수·변수는 camelCase, 클래스·인터페이스·React 컴포넌트는 PascalCase, 파일 역할 접미사는 소문자입니다. `src/frontend/components/game/game.component.tsx`와 `game.component.css`는 React 게임 호스트, `src/frontend/scenes/game/game.scene.ts`는 Phaser 게임 화면입니다. 새 React UI를 만들 때는 기능 폴더에서 필요에 따라 `*.page.tsx`·`*.page.css`·`*.viewmodel.ts`·`*.model.ts`를 사용합니다. 서비스와 API는 각각 `services/<feature>/`의 `*.service.ts`와 `apis/`의 실제 구현을 확인합니다.
+
+별도 State 파일에는 같은 화면 폴더의 `*.state.ts`를 사용합니다. 예를 들어 `game.scene.ts`와 같은 폴더에 `game.state.ts`를 두고 `GameState`를 선언합니다.
+
+화면별로 파일 경로·식별자·역할·호출자와 **State**를 기록합니다. 선택 탭·로딩·오류·수신값 등 React UI 상태와 Scene이 소유한 게임 상태의 선언 위치·초기값·갱신 계기·표시 위치·취소/해제를 확인합니다. 같은 파일에 여러 요소가 있으면 식별자를 각각 기록합니다. Electron IPC를 연결하는 기능은 Renderer 공개 호출·Main 처리와 응답의 State 반영을 함께 확인합니다.
+
+## React State와 Scene 상태의 경계
+
+React 화면 State·ViewModel·Model의 책임과 렌더링 갱신 원칙은 docs/frontend.md를 따릅니다. `*.state.ts`는 타입·초기값 정의 위치이며 그 파일 자체가 상태 소유자나 전역 저장소가 되지는 않습니다.
+
+React UI 상태는 해당 ViewModel 또는 React가, 게임 실행 상태는 해당 Scene이나 명시적으로 선택한 게임 Service가 소유합니다. 같은 값을 양쪽에서 독립적으로 갱신하지 않습니다. UI에 게임 값을 표시할 때는 원본 상태 소유자를 정하고 필요한 값의 스냅샷·명시적 이벤트/구독으로 전달합니다. React 렌더링과 Scene update 루프를 직접 결합하지 않으며 기본 전역 이벤트 버스를 추가하지 않습니다.
+
+Game 호스트·Scene 재생성과 종료에서는 이전 구독을 해제하고 이전 인스턴스의 늦은 갱신이 새 UI에 반영되지 않게 합니다. 화면별 문서에 상태 소유자·전달 방향·갱신 계기·구독 해제 위치를 기록합니다.

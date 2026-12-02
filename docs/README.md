@@ -54,3 +54,5 @@ Electron 초기화 중 종료 수정의 참고 절차는 [electronShutdownValida
 기능별 기본 검사는 해당 validation 문서의 단위 검사만 수행합니다. [HTTP client](../components/03-features/http-client/files/docs/validation/httpClientValidation.md)·[IPC](../components/03-features/ipc/files/docs/validation/ipcValidation.md)·[IPC client](../components/03-features/ipc-client/files/docs/validation/ipcClientValidation.md)도 독립된 대역 검사로 안내합니다.
 
 [VS Code workspace 생성 계약](contracts/workspace-contract.md): Composer와 선택한 project 하위 폴더를 개인 작업 영역으로 여는 명령입니다.
+
+생성 앱에 포함되는 구조 문서 원본은 [프런트엔드](../components/01-base/frontend/files/docs/frontend.md)·[React·Phaser](../components/01-base/phaser/files/docs/phaser.md)·[백엔드](../components/00-common/backend/files/docs/backend.md)입니다. 선택한 실행 영역에 해당하는 구조 문서가 포함됩니다.

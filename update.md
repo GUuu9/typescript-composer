@@ -1,5 +1,11 @@
 # 변경 이력
 
+## 2026-12-05 — docs(structure): 실행 영역별 파일과 화면 상태 기준 추가
+
+- React·Phaser 문서에 State 기록 기준과 별도 파일 명명 규칙(`*.state.ts`)을 추가하고 Node·Electron 공통 백엔드 구조와 HTTP·IPC 연결을 안내합니다.
+- State·ViewModel·Model의 책임과 단일 상태 소유·React 갱신/구독·늦은 응답 방지·Phaser 상태 경계를 보강하고 생성 앱 AGENTS에도 반영했습니다.
+- 검증: 최초 변경의 6개 구성 조립 계획·README 링크 확인 기록은 유지합니다. 이번 보강은 문서 diff 확인만 수행했으며 설치·빌드·실행은 미수행입니다.
+
 ## 2026-11-24 — feat(resend): 이메일 발송 수동 구성품 추가
 
 - Node 내장 fetch를 사용하는 Resend 발송 서비스와 환경·DI 연결 문서를 추가했습니다.
