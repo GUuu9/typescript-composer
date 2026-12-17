@@ -1,5 +1,10 @@
 # 변경 이력
 
+## 2026-12-17 — fix(test): 공통 통신 테스트 getter 반환 오류 수정
+
+- backend 공통 테스트의 getter에서 assert.fail 반환을 명시해 생성 앱 타입 검사에서 발생한 TS2378을 수정했습니다.
+- 검증: 변경 테스트 구문·diff 확인. 실제 앱 생성·타입·단위 검사는 미실행입니다. 기존 생성 앱은 변경하지 않았습니다.
+
 ## 2026-12-05 — docs(structure): 실행 영역별 파일과 화면 상태 기준 추가
 
 - React·Phaser 문서에 State 기록 기준과 별도 파일 명명 규칙(`*.state.ts`)을 추가하고 Node·Electron 공통 백엔드 구조와 HTTP·IPC 연결을 안내합니다.

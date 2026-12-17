@@ -4,7 +4,7 @@ import { createCommunicationRuntime } from '../../src/backend/core/lifecycle/com
 import { encodeJsonMessage, decodeJsonMessage } from '../../src/backend/utils/jsonMessage.util.ts';
 
 test('JSON messages reject getters, cycles, nonfinite numbers and invalid UTF-8', () => {
-  for (const value of [undefined, Number.NaN, { get value() { assert.fail('getter executed'); } }]) assert.throws(() => encodeJsonMessage(value));
+  for (const value of [undefined, Number.NaN, { get value() { return assert.fail('getter executed'); } }]) assert.throws(() => encodeJsonMessage(value));
   const cycle: unknown[] = []; cycle.push(cycle); assert.throws(() => encodeJsonMessage(cycle));
   assert.throws(() => decodeJsonMessage(Buffer.from([0xff])));
   assert.deepEqual(decodeJsonMessage(encodeJsonMessage({ value: null })), { value: null });
