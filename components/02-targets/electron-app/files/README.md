@@ -6,6 +6,10 @@
 
 GUI·재시작·Ctrl+C 검증은 실제 Electron 환경에서 별도로 수행해야 합니다.
 
+## 설치 파일 만들기
+
+생성 앱 루트에서 `npm run package`로 현재 운영체제용 설치 파일을 만듭니다. Windows x64용은 `npm run package:win`, Mac arm64·x64용은 macOS에서 `npm run package:mac`을 사용합니다. [준비 사항과 출력 경로](docs/electron.md#package)를 확인하세요.
+
 ## 관리 파일 수정 주의
 
 <!-- 기능 추가 시 .composer/state.json·진단·lock·산출물을 임의 편집하지 않습니다. 사용자 DI·업무 소스는 직접 수정합니다. -->

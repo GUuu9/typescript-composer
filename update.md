@@ -1,5 +1,10 @@
 # 변경 이력
 
+## 2027-01-01 — feat(electron): Electron 기본 구성에 Windows와 macOS 패키징 추가
+
+- 공통 Electron base에 electron-builder와 설치 파일 생성 명령을 추가했습니다. 두 Electron 구성의 안내와 구성별 포함 여부를 확인하는 테스트를 갱신했습니다.
+- JSON·스크립트 구문과 diff를 확인했습니다. 앱 생성·설치·타입 검사·테스트·빌드·패키징·GUI는 실행하지 않았습니다.
+
 ## 2026-12-17 — fix(test): 공통 통신 테스트 getter 반환 오류 수정
 
 - backend 공통 테스트의 getter에서 assert.fail 반환을 명시해 생성 앱 타입 검사에서 발생한 TS2378을 수정했습니다.

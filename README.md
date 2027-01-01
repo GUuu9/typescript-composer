@@ -41,9 +41,14 @@ Electron 단독 backend는 공개 선택에 없으며 내부 base로만 사용�
 | npm run check | 선택 영역 소스·테스트 타입 검사 |
 | npm test | 선택 영역 기본 검사. 긴 제한시간 검사는 별도 |
 | npm run build | 선택 영역 빌드 |
+| npm run package | Electron 전용. 현재 Windows 또는 macOS에 맞는 설치 파일 생성 |
+| npm run package:win | Electron 전용. Windows x64 NSIS 설치 파일 생성 |
+| npm run package:mac | Electron 전용. macOS arm64와 x64 DMG 각각 생성 |
 | npm run verify | 설치·check·test·build 반복 후 state 활성화 |
 
 Electron은 최초 실행 전에 `npm run setup:electron`이 필요합니다. 설치 시 패키지 설치 스크립트는 자동 실행하지 않습니다. Node None·수동 통신만 있는 작업은 정상 종료할 수 있으며 dev 감시는 계속됩니다. Ctrl+C로 종료합니다.
+
+새 `electron-app`과 `electron-phaser`에는 `electron-builder`가 개발 의존성으로 포함됩니다. 설치 파일이 필요할 때 생성 앱 루트에서 패키징 명령을 실행합니다. 일반 빌드와 생성 검증에는 패키징이 포함되지 않습니다. [결과 경로와 테스트용 서명 설정](components/01-base/electron-backend/files/docs/electron.md#package)을 확인하세요.
 
 선택한 설정만 `.env.example`에 제공합니다. 실제 `.env`는 사용자가 작성하며 자동 생성·재작성·커밋하지 않습니다. 실행 시 OS 환경 변수가 우선하고 설정 변경 후 재시작합니다. `.env.example`는 실행 설정으로 로드하지 않습니다. 브라우저에는 허용된 `PUBLIC_API_BASE_URL`만 공개합니다.
 

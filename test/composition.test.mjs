@@ -59,6 +59,18 @@ test('common components follow selected areas and keep base connection ownership
     const ids = plan.components.map(item => item.id);
     assert.ok(ids.includes('common'));
     assert.equal(ids.includes('react-common'), entry.frameworks.includes('react'));
+    const desktop = entry.id === 'electron-app' || entry.id === 'electron-phaser';
+    assert.equal(plan.packages.has('electron-builder'), desktop, entry.id);
+    assert.equal(plan.files.has('scripts/packageElectron.mjs'), desktop, entry.id);
+    if (desktop) {
+      assert.equal(plan.packages.get('electron-builder').kind, 'devDependencies');
+      assert.equal(plan.files.get('scripts/packageElectron.mjs').owner, 'electron-backend');
+    }
+    for (const target of ['', 'win', 'mac']) {
+      const name = target ? 'package:' + target : 'package';
+      const command = 'node scripts/packageElectron.mjs' + (target ? ' ' + target : '');
+      assert.equal(plan.scripts.get(name), desktop ? command : undefined, entry.id);
+    }
     for (const area of ['backend', 'frontend']) assert.equal(ids.includes(`${area}-common`), entry.areas.includes(area));
     if (entry.areas.includes('backend')) {
       assert.equal(plan.files.get('src/backend/core/runtime.ts').owner, 'backend-common');
